@@ -137,3 +137,8 @@ export { default as Signup }           from './components/Signup.svelte';
 export { default as StarField }        from './components/StarField.svelte';
 export { default as VerifyEmail }      from './components/VerifyEmail.svelte';
 export { default as Wallet }           from './components/Wallet.svelte';
+
+// ── Offline-first messaging (powered by @oasisomniverse/web4-api/messaging) ───────────────
+export { default as OASISMessaging }   from './components/OASISMessaging.svelte';
+export { default as OASISChatWidget }  from './components/OASISChatWidget.svelte';
+export { createOASISMessaging, oasisMessagingState } from './stores/oasisMessaging';
