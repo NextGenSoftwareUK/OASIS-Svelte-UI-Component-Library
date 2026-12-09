@@ -142,3 +142,4 @@ export { default as Wallet }           from './components/Wallet.svelte';
 export { default as OASISMessaging }   from './components/OASISMessaging.svelte';
 export { default as OASISChatWidget }  from './components/OASISChatWidget.svelte';
 export { createOASISMessaging, oasisMessagingState } from './stores/oasisMessaging';
+export { messagingEncryption, type OASISMessagingEncryption } from './stores/messagingEncryption';
