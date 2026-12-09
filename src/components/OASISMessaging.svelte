@@ -15,6 +15,10 @@
   export let initialConversationId: string | undefined = undefined;
   export let allowNewConversations = true;
   export let placeholder: string | undefined = undefined;
+  /** End-to-end encryption when this component creates its own controller. */
+  export let encryption: 'off' | 'whenAvailable' | 'required' | undefined = undefined;
+  /** The Verify screen for comparing safety numbers in encrypted direct chats. */
+  export let showSafetyNumbers = true;
 
   let host: HTMLElement;
   let owned: OASISMessagingController | null = null;
@@ -25,11 +29,11 @@
     if (!active) {
       const id = avatarId || client?.auth?.getSession?.()?.avatarId;
       if (!client || !id) return;
-      owned = messagingFromClient(client, id) as OASISMessagingController;
+      owned = messagingFromClient(client, id, { encryption }) as OASISMessagingController;
       void owned.start();
       active = owned;
     }
-    view = createMessagingView(host, active, { theme, resolveName, initialConversationId, allowNewConversations, placeholder });
+    view = createMessagingView(host, active, { theme, resolveName, initialConversationId, allowNewConversations, placeholder, showSafetyNumbers });
   });
 
   onDestroy(() => { view?.destroy(); owned?.dispose(); });
