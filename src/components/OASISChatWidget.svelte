@@ -3,9 +3,12 @@
   import type { MessagingViewOptions } from '@oasisomniverse/web4-api/messaging';
   import OASISMessaging from './OASISMessaging.svelte';
   import { createOASISMessaging, type OASISClientLike } from '../stores/oasisMessaging';
+  import type { OASISMessagingEncryption } from '../stores/messagingEncryption';
 
   export let client: OASISClientLike;
   export let avatarId: string | undefined = undefined;
+  /** End-to-end encryption: 'required' (default), 'whenAvailable', or 'off' (local tests only). */
+  export let encryption: OASISMessagingEncryption | undefined = undefined;
   export let position: 'bottom-right' | 'bottom-left' = 'bottom-right';
   export let defaultOpen = false;
   export let theme: MessagingViewOptions['theme'] = 'oasis';
@@ -13,7 +16,7 @@
 
   let open = defaultOpen;
   let unread = 0;
-  const { controller, state, dispose } = createOASISMessaging(client, avatarId);
+  const { controller, state, dispose } = createOASISMessaging(client, avatarId, { encryption });
   const unsubscribe = state.subscribe((s) => { unread = s.conversations.reduce((n, c) => n + c.unreadCount, 0); });
   onDestroy(() => { unsubscribe(); dispose(); });
 </script>

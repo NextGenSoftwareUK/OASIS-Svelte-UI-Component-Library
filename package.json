@@ -25,11 +25,19 @@
               ],
     "peerDependencies":  {
                              "svelte":  "\u003e=4.0.0",
-                             "@oasisomniverse/web4-api":  "\u003e=2.1.0"
+                             "@oasisomniverse/web4-api":  "\u003e=2.2.0"
                          },
     "scripts":  {
-
+                    "test":  "vitest run"
                 },
+    "devDependencies":  {
+                            "@oasisomniverse/web4-api":  "2.2.0",
+                            "@sveltejs/vite-plugin-svelte":  "7.3.3",
+                            "jsdom":  "31.0.1",
+                            "svelte":  "5.60.2",
+                            "vite":  "8.4.2",
+                            "vitest":  "5.1.2"
+                        },
     "publishConfig":  {
                           "access":  "public"
                       }
