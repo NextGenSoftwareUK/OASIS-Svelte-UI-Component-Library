@@ -1,9 +1,11 @@
 <script lang="ts">
   import { OASISClient } from '@oasisomniverse/web4-api'
+  /** The WEB4 server to use. The default is our public live server. */
+  export let apiUrl = 'https://api.web4.oasisomniverse.one'
   let loading = false, error = '', sent = false
   async function resend() {
     loading = true; error = ''; sent = false
-    try { const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' }); await (oasis.auth as any).resendVerificationEmail(); sent = true }
+    try { const oasis = new OASISClient({ baseUrl: apiUrl }); await (oasis.auth as any).resendVerificationEmail(); sent = true }
     catch (e: any) { error = e?.message ?? 'Failed to resend.' } finally { loading = false }
   }
 </script>
