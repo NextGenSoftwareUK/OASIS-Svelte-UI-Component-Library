@@ -1,6 +1,8 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte'
   import { OASISClient } from '@oasisomniverse/web4-api'
+  /** The WEB4 server to use. The default is our public live server. */
+  export let apiUrl = 'https://api.web4.oasisomniverse.one'
   const dispatch = createEventDispatcher<{ switchTo: 'login' }>()
   let password = '', confirmPassword = '', loading = false, error = '', done = false
   async function submit() {
@@ -8,7 +10,7 @@
     if (password !== confirmPassword) { error = 'Passwords do not match.'; return }
     if (password.length < 6) { error = 'Password must be at least 6 characters.'; return }
     loading = true; error = ''
-    try { const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' }); await (oasis.auth as any).resetPassword({ password }); done = true }
+    try { const oasis = new OASISClient({ baseUrl: apiUrl }); await (oasis.auth as any).resetPassword({ password }); done = true }
     catch (e: any) { error = e?.message ?? 'Reset failed. Please try again.' } finally { loading = false }
   }
 </script>

@@ -1,5 +1,7 @@
 # @oasisomniverse/svelte — OASIS Svelte UI Component Library
 
+> **Which server receives your users' passwords:** unless you say otherwise, these components use our public live server, `https://api.web4.oasisomniverse.one`. For dev, staging or your own OASIS, always pass `apiUrl` to each component.
+
 The Svelte UI component library for the [OASIS Platform](https://oasisomniverse.one). 126 components covering avatar SSO, karma, NFTs, quests, map, seeds, messaging, OApps, providers and more — ready to use in any Svelte or SvelteKit project.
 
 [![npm](https://img.shields.io/npm/v/@oasisomniverse/svelte)](https://www.npmjs.com/package/@oasisomniverse/svelte)
